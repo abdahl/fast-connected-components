@@ -4,6 +4,8 @@ title: "qimcc: exact, scalable connected-component labelling and region properti
 version: 0.1.0
 date-released: "2026-12-23"
 type: software
+doi: 10.5281/zenodo.25547020
+repository-code: "https://github.com/abdahl/fast-connected-components"
 authors:
   - family-names: Dahl
     given-names: Anders Bjorholm

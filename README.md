@@ -6,15 +6,50 @@ Version 0.1.0 has been tested on an Apple M1 Max up to 3000³. It has not been r
 
 The method and the test results are described in the technical note: [doi:10.5281/zenodo.25546807](https://doi.org/10.5281/zenodo.25546807).
 
-## Install
+## Installation
 
-From a clone of this repository:
+qimcc needs Python 3.10 or newer. The three options below install the same package. The uv options need [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+### conda
 
 ```bash
-pip install -e .                 # numpy, numba, zarr>=3, numcodecs, pandas, scipy
-pip install -e ".[test]"         # + pytest, scipy, scikit-image, ome-zarr-models
-pip install -e ".[gpu]"          # + pyopencl (optional GPU / hybrid kernel)
-pip install -e ".[parquet]"      # + pyarrow (tables as .parquet)
+conda create --name qimcc python=3.13
+conda activate qimcc
+pip install git+https://github.com/abdahl/fast-connected-components
+```
+
+### uv virtual environment
+
+```bash
+uv venv --python 3.13
+source .venv/bin/activate
+uv pip install git+https://github.com/abdahl/fast-connected-components
+```
+
+### uv tool
+
+This puts the `qimcc` command on your PATH with its own environment, so there is nothing to activate. Use one of the other options to import qimcc in Python.
+
+```bash
+uv tool install --python 3.13 git+https://github.com/abdahl/fast-connected-components
+```
+
+Update with `uv tool upgrade qimcc` and remove with `uv tool uninstall qimcc`. If the shell cannot find `qimcc`, run `uv tool update-shell` and open a new terminal.
+
+### Optional extras and fixed versions
+
+```bash
+pip install "qimcc[gpu] @ git+https://github.com/abdahl/fast-connected-components"        # + pyopencl (GPU / hybrid kernel)
+pip install "qimcc[parquet] @ git+https://github.com/abdahl/fast-connected-components"    # + pyarrow (tables as .parquet)
+pip install git+https://github.com/abdahl/fast-connected-components@v0.1.0                # a fixed version
+```
+
+### Development
+
+```bash
+git clone https://github.com/abdahl/fast-connected-components
+cd fast-connected-components
+pip install -e ".[test]"         # + pytest, scikit-image, ome-zarr-models
 ```
 
 ## Use
@@ -124,7 +159,7 @@ pytest                   # about 110 tests in under a minute: scipy, scikit-imag
 
 ## Citing
 
-To cite the software, see `CITATION.cff`. To cite the method and results, use the technical note: A. B. Dahl, *qimcc: exact, blockwise connected-component labelling and region properties for large 3D volumes*, 2026, [doi:10.5281/zenodo.25546807](https://doi.org/10.5281/zenodo.25546807).
+To cite the software, use [doi:10.5281/zenodo.25547020](https://doi.org/10.5281/zenodo.25547020) (all versions; the Zenodo page lists the DOI of each version) or `CITATION.cff`. To cite the method and results, use the technical note: A. B. Dahl, *qimcc: exact, blockwise connected-component labelling and region properties for large 3D volumes*, 2026, [doi:10.5281/zenodo.25546807](https://doi.org/10.5281/zenodo.25546807).
 
 Results obtained with qimcc depend on the methods and libraries below; cite them as appropriate. Keys refer to `refs.bib`, where each entry records how it was checked.
 
