@@ -4,6 +4,8 @@ Exact connected-component labelling and region properties for 3-D volumes. It ru
 
 Version 0.1.0 has been tested on an Apple M1 Max up to 3000³. It has not been run on a cluster yet; those runs may change defaults and the cost model, and the API is not frozen yet.
 
+The method and the test results are described in the technical note: [doi:10.5281/zenodo.25546807](https://doi.org/10.5281/zenodo.25546807).
+
 ## Install
 
 From a clone of this repository:
@@ -80,16 +82,16 @@ qimcc run status RUN
 
 ### OME-Zarr export
 
-`qimcc.export_ome_zarr` takes the arguments of `qim3d.io.export_ome_zarr` in the same order with the same defaults, plus `spacing`, `threads` and `name`. It needs neither qim3d nor dask. `data` can be a numpy array, memory map, Zarr, dask or h5py array, or a path to a Zarr. Differences from qim3d (compared with version 1.5.3):
+`qimcc.export_ome_zarr` takes the arguments of `qim3d.io.export_ome_zarr` [@qim3d] in the same order with the same defaults, plus `spacing`, `threads` and `name`. It needs neither qim3d nor dask. `data` can be a numpy array, memory map, Zarr, dask or h5py array, or a path to a Zarr.
 
-- **Data type:** every level has the type of the input, with integer means rounded to nearest. qim3d's default method writes integer input as float64 from level 1 on.
-- **`order=0`** always means nearest neighbour. qim3d's default method ignores `order` and averages, which would mix label numbers in a segmentation.
-- **`downsample_rate`** is used by every method; qim3d's default method always halves. It must be an integer.
-- **Level shapes** are rounded up, so border voxels are kept. qim3d's default method drops the last voxel of an odd axis.
+- **Data type:** every level has the type of the input, with integer means rounded to nearest.
+- **`order=0`** always means nearest neighbour. Use it for segmentations and label images.
+- **`downsample_rate`** is used by every method and must be an integer.
+- **Level shapes** are rounded up, so border voxels are kept.
 - **`replace=True`** writes the new image before it removes the old one, so it needs space for both. It refuses to delete a folder that is not a Zarr.
-- **Level names** are `0`, `1`, … (qim3d: `s0`, `s1`, …). Readers find them through the metadata.
+- **Level names** are `0`, `1`, …
 
-At 1000³ in memory: uint8 2.8 s (qim3d 7.2 s), uint16 3.9 s (qim3d 11.0 s), mean of 2.
+At 1000³ in memory: uint8 2.8 s, uint16 3.9 s (mean of 2).
 
 ### How it works
 
@@ -122,14 +124,16 @@ pytest                   # about 110 tests in under a minute: scipy, scikit-imag
 
 ## Citing
 
-See `CITATION.cff`. Results obtained with qimcc depend on the methods and libraries below; cite them as appropriate. Keys refer to `refs.bib`, where each entry records how it was checked.
+To cite the software, see `CITATION.cff`. To cite the method and results, use the technical note: A. B. Dahl, *qimcc: exact, blockwise connected-component labelling and region properties for large 3D volumes*, 2026, [doi:10.5281/zenodo.25546807](https://doi.org/10.5281/zenodo.25546807).
+
+Results obtained with qimcc depend on the methods and libraries below; cite them as appropriate. Keys refer to `refs.bib`, where each entry records how it was checked.
 
 - Two-pass union-find labelling [@rosenfeld1966sequential]. The neighbour-skipping decision tree follows the idea of decision-tree methods [@wu2009optimizing; @sochting2021heuristic3d]; the tree itself is hand-written.
 - numba [@lam2015numba], NumPy [@harris2020numpy], Zarr [@zarr], OME-Zarr [@moore2023omezarr].
 - The Euler lookup tables were solved from scikit-image's `euler_number` [@vanderwalt2014skimage]. The tests use SciPy [@virtanen2020scipy] and scikit-image.
 - The GPU kernel follows union-find GPU labelling with atomic-min unions [@playne2018gpuccl] and uses PyOpenCL [@pyopencl].
 - The convex hull uses Andrew's monotone chain in 2-D [@andrew1979hull] and, for objects with many candidate points, Qhull [@barber1996qhull] through SciPy [@virtanen2020scipy].
-- The OME-Zarr output is validated in the tests with ome-zarr-models [@omezarrmodels]; the export is compared with qim3d [@qim3d].
+- The OME-Zarr output is validated in the tests with ome-zarr-models [@omezarrmodels].
 
 ## Licence
 
