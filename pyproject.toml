@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qimcc"
+version = "0.1.0"
+description = "Exact, scalable connected-component labelling and region properties for 3-D volumes, in memory or blockwise Zarr to Zarr (OME-Zarr)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE.txt"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "numba>=0.60",
+    "zarr>=3.0",
+    "numcodecs>=0.13",
+    "pandas>=2.0",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+gpu = ["pyopencl>=2024.1"]
+parquet = ["pyarrow>=14"]
+test = ["pytest>=8", "scikit-image>=0.22", "ome-zarr-models>=1.0"]
+
+[project.scripts]
+qimcc = "qimcc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: larger volumes (minutes)", "gpu: needs pyopencl and an OpenCL device"]

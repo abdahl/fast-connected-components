@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+*.nbi
+*.nbc
+
+# System
+.DS_Store
+
+# Local work, not part of the repository
+/data/
+/results/
+/pilot/
+/hpc/
+/report/
+/qwentest/
+/PLAN.md
+/prompt.txt
+/tests/test_pilot_equivalence.py

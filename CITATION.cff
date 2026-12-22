@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use qimcc, please cite it as below, together with the methods and libraries listed in README.md."
+title: "qimcc: exact, scalable connected-component labelling and region properties for 3-D volumes"
+version: 0.1.0
+date-released: "2026-12-22"
+type: software
+authors:
+  - family-names: Dahl
+    given-names: Anders Bjorholm
+    affiliation: Technical University of Denmark
+license: MIT
+keywords:
+  - connected components
+  - image analysis
+  - tomography
+  - OME-Zarr
+  - out-of-core
